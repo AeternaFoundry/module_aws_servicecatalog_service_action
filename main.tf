@@ -13,5 +13,15 @@ resource "aws_servicecatalog_service_action" "servicecatalog_service_actions" {
     type        = each.value.definition.type
     version     = each.value.definition.version
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
